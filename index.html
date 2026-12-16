@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07131e" />
+    <meta name="description" content="Explore the Phlying Doctor flight log on an interactive globe. Filter flights, follow recorded routes, and watch flight reviews." />
+    <title>Flight Atlas · Phlying Doctor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#filters">Skip to flight filters</a>
+    <main class="atlas">
+      <header class="masthead">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="18" />
+            <ellipse cx="22" cy="22" rx="9" ry="18" />
+            <path d="M4 22h36M8 12c8 5 20 5 28 0M8 32c8-5 20-5 28 0" />
+            <path class="brand-route" d="M8 27Q22 3 36 17" />
+            <circle class="brand-point" cx="8" cy="27" r="2.2" />
+            <circle class="brand-point" cx="36" cy="17" r="2.2" />
+          </svg>
+          <div>
+            <p class="eyebrow">Phlying Doctor</p>
+            <h1>Flight atlas<span class="title-dot" aria-hidden="true">.</span></h1>
+          </div>
+        </div>
+        <div class="view-actions" aria-label="Globe controls">
+          <button id="resetView" class="button button-subtle" type="button" title="Return to the starting globe view">
+            <svg viewBox="0 0 20 20" class="button-icon" aria-hidden="true"><path d="M4 7a6 6 0 1 1-.2 5M4 3v4h4" /></svg>
+            Reset view
+          </button>
+          <button id="toggleRotation" class="button button-subtle" type="button" aria-pressed="false" title="Start or stop automatic globe rotation">
+            <svg viewBox="0 0 20 20" class="button-icon" aria-hidden="true"><circle cx="10" cy="10" r="6" /><ellipse cx="10" cy="10" rx="3" ry="6" /><path d="M4 10h12" /></svg>
+            <span id="rotationLabel">Rotate globe</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="filters" class="filters" aria-label="Filter flight history">
+        <div class="filter-field">
+          <label for="yearFilter">Year</label>
+          <select id="yearFilter" data-filter="year"><option value="">All years</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="carrierFilter">Carrier</label>
+          <select id="carrierFilter" data-filter="carrier"><option value="">All carriers</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="aircraftFilter">Aircraft type</label>
+          <select id="aircraftFilter" data-filter="aircraftType"><option value="">All aircraft</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="allianceFilter">Alliance</label>
+          <select id="allianceFilter" data-filter="alliance"><option value="">All alliances</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="aircraftMakeFilter">Aircraft make</label>
+          <select id="aircraftMakeFilter" data-filter="aircraftMake"><option value="">All makes</option></select>
+        </div>
+        <button id="resetFilters" class="button reset-filters" type="button">Reset filters</button>
+      </section>
+
+      <section class="overview" aria-label="Filtered flight totals">
+        <div class="route-summary">
+          <p id="routeCount" class="route-count">Loading flight history…</p>
+          <p id="flightCount" class="flight-count">Routes count each direction separately</p>
+        </div>
+        <div class="overview-actions">
+          <div class="mileage-widget">
+            <span class="mileage-label">Miles flown</span>
+            <span id="mileageCounter" class="splitflap" role="img" aria-label="0 miles flown"><span class="splitflap-char" aria-hidden="true">0</span></span>
+            <span class="mileage-unit">mi</span>
+          </div>
+          <button id="browseRoutes" class="button browse-button" type="button" aria-controls="detailsPanel">
+            <svg viewBox="0 0 20 20" class="button-icon" aria-hidden="true"><path d="M7 5h9M7 10h9M7 15h9M3 5h.1M3 10h.1M3 15h.1" /></svg>
+            Browse routes
+          </button>
+        </div>
+        <p id="summaryAnnouncement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <section id="mapStage" class="map-stage" aria-label="Interactive flight globe">
+        <div id="map" aria-label="Flight globe. Drag to rotate and use the plus and minus buttons to zoom."></div>
+        <div class="map-hint" aria-hidden="true"><span class="hint-dot"></span><span class="desktop-hint">Drag to explore · + / − to zoom · Click a route for flights</span><span class="touch-hint">Two fingers to explore · Pinch to zoom · Tap a route</span></div>
+
+        <div id="loading" class="map-loading" role="status">
+          <div class="loading-orbit" aria-hidden="true"></div>
+          <p id="loadingText">Preparing your flight atlas…</p>
+        </div>
+        <div id="error" class="map-error" role="alert" hidden>
+          <p class="eyebrow">The globe could not start</p>
+          <h2>Let’s get the map back.</h2>
+          <p id="errorMessage"></p>
+          <p class="error-help">The flight filters and route list may still be available. If you opened this file directly, serve the folder through a local web server as described in the README.</p>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="eyebrow">No matching flights</span>
+          <p>Try a different filter or reset your selection.</p>
+          <button class="button" id="emptyResetFilters" type="button">Reset filters</button>
+        </div>
+
+        <aside id="detailsPanel" class="details-panel" aria-labelledby="detailsHeading" hidden>
+          <div class="details-header">
+            <div>
+              <p id="detailsEyebrow" class="eyebrow">Flight history</p>
+              <h2 id="detailsHeading" tabindex="-1"></h2>
+            </div>
+            <button id="closeDetails" class="icon-button close-details" type="button" aria-label="Close flight details" title="Close flight details (Escape)">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            </button>
+          </div>
+          <div id="detailsContent" class="details-content"></div>
+        </aside>
+      </section>
+
+      <section class="legend" aria-label="Route color and line style legend">
+        <div class="legend-group"><span class="legend-title">Alliance</span><div id="allianceLegend" class="legend-items"></div></div>
+        <div class="legend-group"><span class="legend-title">Aircraft make</span><div id="makeLegend" class="legend-items"></div></div>
+      </section>
+      <footer class="atlas-footer">
+        <p id="mapStatus" role="status" aria-live="polite">Loading flight records and routes.</p>
+        <p class="count-note">Routes count each direction separately. Totals follow filters, wherever you move the globe.</p>
+      </footer>
+    </main>
+    <noscript><div class="noscript-note">This flight globe needs JavaScript. Enable it in your browser and reload the page.</div></noscript>
+    <script>
+      // A classic script still runs on file://, where module imports cannot.
+      window.flightAtlasBootStarted = false;
+      window.showAtlasStartupError = function (message) {
+        document.getElementById('loading').hidden = true;
+        document.getElementById('mapStage').setAttribute('aria-busy', 'false');
+        document.getElementById('error').hidden = false;
+        document.getElementById('errorMessage').textContent = message;
+        document.getElementById('mapStatus').textContent = 'The globe could not start. See the message above.';
+      };
+      if (location.protocol === 'file:') {
+        window.showAtlasStartupError('Open this folder through a local web server. On your Mac, run python3 -m http.server 8000 in this folder, then open http://localhost:8000/ in your browser.');
+      }
+      window.addEventListener('error', function (event) {
+        if (!window.flightAtlasBootStarted && /main\.js|route-data\.js|route-ui\.js|globe-map\.js|config\.js/.test(event.filename || event.target?.src || '')) {
+          window.showAtlasStartupError('An application script could not start. Upload the complete js folder, use a local web server, and check the browser console for details.');
+        }
+      }, true);
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

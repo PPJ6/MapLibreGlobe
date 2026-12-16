@@ -1,0 +1,1359 @@
+{
+  "source": "data/routes.json and local data/kml/*.kml",
+  "policy": {
+    "dateToleranceDays": 2,
+    "maxEndpointDistanceKm": 200,
+    "datePrecedence": "Placemark TimeStamp (or gx:Track time) before date embedded in kml_key/Placemark name",
+    "distanceRadiusMiles": 3958.7613,
+    "mileage": "Sum every filtered flight row; supplied non-negative mileage first, airport great-circle distance otherwise. KML polyline length does not replace this value."
+  },
+  "summary": {
+    "inputFlightRows": 226,
+    "flightCount": 226,
+    "routeCount": 181,
+    "pairCount": 147,
+    "airportCount": 82,
+    "miles": 367297.9139980978,
+    "suppliedMileageRows": 5,
+    "greatCircleMileageRows": 221,
+    "reviewLinks": 67,
+    "reviewStatuses": {
+      "Not reviewed": 7,
+      "Coming soon!": 11
+    }
+  },
+  "kmlCoverage": {
+    "referencedFlights": 99,
+    "referencedFiles": 5,
+    "loadedFiles": 4,
+    "usablePlacemarks": 88,
+    "acceptedKmlFlights": 81,
+    "greatCircleFlights": 145,
+    "noKmlReference": 127,
+    "unavailableReferences": 10,
+    "rejectedMetadata": 8
+  },
+  "invalidRecords": [],
+  "duplicateFlightIds": [
+    {
+      "flightId": "XE621-2023-12-03",
+      "rows": [
+        58,
+        110
+      ]
+    },
+    {
+      "flightId": "DL380-2023-07-07",
+      "rows": [
+        85,
+        96
+      ]
+    }
+  ],
+  "unavailableTracks": [
+    {
+      "row": 100,
+      "date": "2023-09-08",
+      "flight": "DAL350",
+      "origin": "DCA",
+      "destination": "LAX",
+      "file": "data/kml/DL350-31f26ed1-clean.kml",
+      "key": "DAL350-2023-09-08",
+      "reason": "KML file unavailable",
+      "code": "KML_FILE_UNAVAILABLE",
+      "detail": "[Errno 2] No such file or directory: '/workspace/scratch/ed89173b5114/MapLibreGlobe/data/kml/DL350-31f26ed1-clean.kml'"
+    },
+    {
+      "row": 130,
+      "date": "2024-09-13",
+      "flight": "KQA101",
+      "origin": "LHR",
+      "destination": "NBO",
+      "file": "data/kml/2024-KML.kml",
+      "key": "KQ101-2024-09-14",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 131,
+      "date": "2024-09-14",
+      "flight": "KQA654",
+      "origin": "NBO",
+      "destination": "KIS",
+      "file": "data/kml/2024-KML.kml",
+      "key": "KQ654-2024-09-14",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 168,
+      "date": "2025-06-01",
+      "flight": "SQ877",
+      "origin": "TPE",
+      "destination": "SIN",
+      "file": "data/kml/2025-KML.kml",
+      "key": "SQ877-2025-06-01",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 169,
+      "date": "2025-06-02",
+      "flight": "TR870",
+      "origin": "SIN",
+      "destination": "TPE",
+      "file": "data/kml/2025-KML.kml",
+      "key": "TR870-2025-06-02",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 170,
+      "date": "2025-06-02",
+      "flight": "JX10",
+      "origin": "TPE",
+      "destination": "ONT",
+      "file": "data/kml/2025-KML.kml",
+      "key": "JX010-2025-06-03",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 210,
+      "date": "2026-08-13",
+      "flight": "DL712",
+      "origin": "ATL",
+      "destination": "SAN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL712-2026-08-13",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 211,
+      "date": "2026-08-17",
+      "flight": "DL712",
+      "origin": "SAN",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL712-2026-08-17",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 224,
+      "date": "2026-10-31",
+      "flight": "CI53",
+      "origin": "BNE",
+      "destination": "AKL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "CI53-2026-10-31",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    },
+    {
+      "row": 226,
+      "date": "2026-11-01",
+      "flight": "DL715",
+      "origin": "LAX",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL715-2026-11-01",
+      "reason": "KML key not found",
+      "code": "KML_KEY_NOT_FOUND"
+    }
+  ],
+  "rejectedTracks": [
+    {
+      "row": 58,
+      "date": "2021-06-14",
+      "flight": "XE621",
+      "origin": "SAN",
+      "destination": "LAS",
+      "file": "data/kml/2023-KML.kml",
+      "key": "XE621-2023-12-03",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2021-06-14; KML TimeStamp/date 2023-12-03 (902 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 85,
+      "date": "2023-03-11",
+      "flight": "DAL380",
+      "origin": "LAX",
+      "destination": "DCA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL380-2023-07-07",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2023-03-11; KML TimeStamp/date 2023-07-07 (118 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 119,
+      "date": "2024-02-24",
+      "flight": "DL611",
+      "origin": "MSP",
+      "destination": "MEX",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL611-2024-03-29",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2024-02-24; KML TimeStamp/date 2024-03-29 (34 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 142,
+      "date": "2024-12-04",
+      "flight": "AAL2221",
+      "origin": "ATL",
+      "destination": "LAX",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AA2221-2025-01-27",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2024-12-04; KML TimeStamp/date 2025-01-27 (54 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 145,
+      "date": "2024-12-08",
+      "flight": "JST152",
+      "origin": "AKL",
+      "destination": "BNE",
+      "file": "data/kml/2024-KML.kml",
+      "key": "JQ152-2024-12-12",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2024-12-08; KML TimeStamp/date 2024-12-12 (4 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 150,
+      "date": "2025-02-15",
+      "flight": "WS1029",
+      "origin": "ATL",
+      "destination": "YEG",
+      "file": "data/kml/2025-KML.kml",
+      "key": "WS1029-2025-01-27",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2025-02-15; KML TimeStamp/date 2025-01-27 (19 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 155,
+      "date": "2025-03-01",
+      "flight": "LF3002",
+      "origin": "BNA",
+      "destination": "TUP",
+      "file": "data/kml/2025-KML.kml",
+      "key": "LF3002-2025-01-28",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2025-03-01; KML TimeStamp/date 2025-01-28 (32 days apart)."
+        }
+      ]
+    },
+    {
+      "row": 174,
+      "date": "2025-06-29",
+      "flight": "UX9045",
+      "origin": "TFN",
+      "destination": "MAD",
+      "file": "data/kml/2025-KML.kml",
+      "key": "UX9045-2025-07-29",
+      "reason": "KML metadata needs review",
+      "checks": [
+        {
+          "code": "KML_DATE_MISMATCH",
+          "detail": "Flight date 2025-06-29; KML TimeStamp/date 2025-07-29 (30 days apart)."
+        }
+      ]
+    }
+  ],
+  "metadataNotes": [
+    {
+      "row": 84,
+      "date": "2023-03-10",
+      "flight": "HAL62",
+      "origin": "KOA",
+      "destination": "LAX",
+      "file": "data/kml/2023-KML.kml",
+      "key": "HA62-2023-03-11",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2023-03-11 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 85,
+      "date": "2023-03-11",
+      "flight": "DAL380",
+      "origin": "LAX",
+      "destination": "DCA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL380-2023-07-07",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    },
+    {
+      "row": 93,
+      "date": "2023-06-18",
+      "flight": "LA8004",
+      "origin": "GRU",
+      "destination": "LIM",
+      "file": "data/kml/2023-KML.kml",
+      "key": "LA8004-2026-06-18",
+      "code": "KML_LABEL_DATE_MISMATCH",
+      "detail": "Label date 2026-06-18 differs from TimeStamp 2023-06-18; TimeStamp takes precedence."
+    },
+    {
+      "row": 97,
+      "date": "2023-07-07",
+      "flight": "DAL4159",
+      "origin": "LAX",
+      "destination": "SAN",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL4159-2023-07-07",
+      "code": "KML_LABEL_DATE_MISMATCH",
+      "detail": "Label date 2023-07-07 differs from TimeStamp 2023-07-08; TimeStamp takes precedence."
+    },
+    {
+      "row": 97,
+      "date": "2023-07-07",
+      "flight": "DAL4159",
+      "origin": "LAX",
+      "destination": "SAN",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL4159-2023-07-07",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2023-07-08 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 98,
+      "date": "2023-07-10",
+      "flight": "DAL1743",
+      "origin": "SAN",
+      "destination": "ATL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL1743-2023-07-11",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2023-07-11 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 101,
+      "date": "2023-09-09",
+      "flight": "DAL2130",
+      "origin": "ONT",
+      "destination": "SEA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL2130-2023-09-10",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2023-09-10 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 120,
+      "date": "2024-02-24",
+      "flight": "AM352",
+      "origin": "MEX",
+      "destination": "MZT",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AM352-2024-02-25",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2024-02-25 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 121,
+      "date": "2024-02-24",
+      "flight": "Y4593",
+      "origin": "MZT",
+      "destination": "TIJ",
+      "file": "data/kml/2024-KML.kml",
+      "key": "Y4593-2024-02-26",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2024-02-26 differs by 2 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 133,
+      "date": "2024-09-21",
+      "flight": "KQA112",
+      "origin": "NBO",
+      "destination": "CDG",
+      "file": "data/kml/2024-KML.kml",
+      "key": "KQ112-2024-09-20",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2024-09-20 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 143,
+      "date": "2024-12-04",
+      "flight": "DAL93",
+      "origin": "LAX",
+      "destination": "BNE",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL93-2024-12-05",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2024-12-05 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 146,
+      "date": "2024-12-08",
+      "flight": "DAL92",
+      "origin": "BNE",
+      "destination": "LAX",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL92-2024-12-07",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2024-12-07 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 183,
+      "date": "2025-11-07",
+      "flight": "DL941",
+      "origin": "ATL",
+      "destination": "LAS",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL941-2025-11-08",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2025-11-08 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 186,
+      "date": "2025-12-03",
+      "flight": "DL11",
+      "origin": "LAX",
+      "destination": "MEL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL11-2025-12-04",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2025-12-04 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 189,
+      "date": "2025-12-12",
+      "flight": "NZ952",
+      "origin": "AKL",
+      "destination": "NAN",
+      "file": "data/kml/2025-KML.kml",
+      "key": "NZ952-2025-12-11",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2025-12-11 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 192,
+      "date": "2026-01-02",
+      "flight": "DL2389",
+      "origin": "ATL",
+      "destination": "ALB",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2389-2026-01-03",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-01-03 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 192,
+      "date": "2026-01-02",
+      "flight": "DL2389",
+      "origin": "ATL",
+      "destination": "ALB",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2389-2026-01-03",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    },
+    {
+      "row": 193,
+      "date": "2026-01-04",
+      "flight": "DL2389",
+      "origin": "ALB",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2389-2026-01-04",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    },
+    {
+      "row": 200,
+      "date": "2026-03-01",
+      "flight": "DL417",
+      "origin": "LAS",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL919-2026-03-01",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    },
+    {
+      "row": 200,
+      "date": "2026-03-01",
+      "flight": "DL417",
+      "origin": "LAS",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL919-2026-03-01",
+      "code": "KML_FLIGHT_NUMBER_MISMATCH",
+      "detail": "Flight number DL417 differs from KML label DL919-2026-03-01. Explicit mapping is retained if date and endpoints pass; verify the association."
+    },
+    {
+      "row": 203,
+      "date": "2026-05-16",
+      "flight": "AI2933",
+      "origin": "DEL",
+      "destination": "BOM",
+      "file": "data/kml/2026-KML.kml",
+      "key": "AIC2933-2026-05-15",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-05-15 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 206,
+      "date": "2026-05-18",
+      "flight": "KE476",
+      "origin": "SGN",
+      "destination": "ICN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KE476-2025-05-17",
+      "code": "KML_LABEL_DATE_MISMATCH",
+      "detail": "Label date 2025-05-17 differs from TimeStamp 2026-05-17; TimeStamp takes precedence."
+    },
+    {
+      "row": 206,
+      "date": "2026-05-18",
+      "flight": "KE476",
+      "origin": "SGN",
+      "destination": "ICN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KE476-2025-05-17",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-05-17 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 207,
+      "date": "2026-05-18",
+      "flight": "KE33",
+      "origin": "ICN",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KE33-2026-05-17",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-05-17 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 220,
+      "date": "2026-10-21",
+      "flight": "DL41",
+      "origin": "LAX",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL41-2026-10-21",
+      "code": "KML_LABEL_DATE_MISMATCH",
+      "detail": "Label date 2026-10-21 differs from TimeStamp 2026-10-22; TimeStamp takes precedence."
+    },
+    {
+      "row": 220,
+      "date": "2026-10-21",
+      "flight": "DL41",
+      "origin": "LAX",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL41-2026-10-21",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-10-22 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 221,
+      "date": "2026-10-26",
+      "flight": "NZ111",
+      "origin": "WSI",
+      "destination": "AKL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ111-2026-10-26",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    },
+    {
+      "row": 222,
+      "date": "2026-10-26",
+      "flight": "NZ166",
+      "origin": "AKL",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ166-2026-10-26",
+      "code": "KML_LABEL_DATE_MISMATCH",
+      "detail": "Label date 2026-10-26 differs from TimeStamp 2026-10-25; TimeStamp takes precedence."
+    },
+    {
+      "row": 222,
+      "date": "2026-10-26",
+      "flight": "NZ166",
+      "origin": "AKL",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ166-2026-10-26",
+      "code": "KML_DATE_OFFSET",
+      "detail": "KML date 2026-10-25 differs by 1 day(s), within the 2-day tolerance."
+    },
+    {
+      "row": 222,
+      "date": "2026-10-26",
+      "flight": "NZ166",
+      "origin": "AKL",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ166-2026-10-26",
+      "code": "KML_REVERSED_COORDINATES",
+      "detail": "Track coordinates run opposite the CSV airport direction. Surface geometry is preserved; verify the reference if unexpected."
+    }
+  ],
+  "acceptedTracks": [
+    {
+      "row": 79,
+      "date": "2023-02-28",
+      "flight": "SQ251",
+      "origin": "SIN",
+      "destination": "DRW",
+      "file": "data/kml/2023-KML.kml",
+      "key": "SQ251-2023-02-28"
+    },
+    {
+      "row": 81,
+      "date": "2023-03-10",
+      "flight": "VOZ960",
+      "origin": "BNE",
+      "destination": "SYD",
+      "file": "data/kml/2023-KML.kml",
+      "key": "VA960-2023-03-10"
+    },
+    {
+      "row": 82,
+      "date": "2023-03-10",
+      "flight": "HAL452",
+      "origin": "SYD",
+      "destination": "HNL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "HA452-2023-03-10"
+    },
+    {
+      "row": 83,
+      "date": "2023-03-10",
+      "flight": "HAL318",
+      "origin": "HNL",
+      "destination": "KOA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "HA318-2023-03-10"
+    },
+    {
+      "row": 84,
+      "date": "2023-03-10",
+      "flight": "HAL62",
+      "origin": "KOA",
+      "destination": "LAX",
+      "file": "data/kml/2023-KML.kml",
+      "key": "HA62-2023-03-11"
+    },
+    {
+      "row": 87,
+      "date": "2023-05-06",
+      "flight": "DAL1709",
+      "origin": "ATL",
+      "destination": "FLL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL1709-2023-05-06"
+    },
+    {
+      "row": 89,
+      "date": "2023-05-06",
+      "flight": "DAL2193",
+      "origin": "MCO",
+      "destination": "JFK",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL2193-2023-05-06"
+    },
+    {
+      "row": 91,
+      "date": "2023-06-16",
+      "flight": "DAL5088",
+      "origin": "IAD",
+      "destination": "JFK",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL5088-2023-06-16"
+    },
+    {
+      "row": 92,
+      "date": "2023-06-16",
+      "flight": "LA8181",
+      "origin": "JFK",
+      "destination": "GRU",
+      "file": "data/kml/2023-KML.kml",
+      "key": "LA8181-2023-06-16"
+    },
+    {
+      "row": 93,
+      "date": "2023-06-18",
+      "flight": "LA8004",
+      "origin": "GRU",
+      "destination": "LIM",
+      "file": "data/kml/2023-KML.kml",
+      "key": "LA8004-2026-06-18"
+    },
+    {
+      "row": 94,
+      "date": "2023-06-18",
+      "flight": "DAL0150",
+      "origin": "LIM",
+      "destination": "ATL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL150-2023-06-18"
+    },
+    {
+      "row": 97,
+      "date": "2023-07-07",
+      "flight": "DAL4159",
+      "origin": "LAX",
+      "destination": "SAN",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL4159-2023-07-07"
+    },
+    {
+      "row": 98,
+      "date": "2023-07-10",
+      "flight": "DAL1743",
+      "origin": "SAN",
+      "destination": "ATL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL1743-2023-07-11"
+    },
+    {
+      "row": 99,
+      "date": "2023-07-11",
+      "flight": "DAL392",
+      "origin": "ATL",
+      "destination": "DCA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL392-2023-07-11"
+    },
+    {
+      "row": 101,
+      "date": "2023-09-09",
+      "flight": "DAL2130",
+      "origin": "ONT",
+      "destination": "SEA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL2130-2023-09-10"
+    },
+    {
+      "row": 104,
+      "date": "2023-09-11",
+      "flight": "DAL5006",
+      "origin": "RDU",
+      "destination": "DCA",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL5006-2023-09-11"
+    },
+    {
+      "row": 106,
+      "date": "2023-11-11",
+      "flight": "DAL1604",
+      "origin": "MSP",
+      "destination": "ATL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL1604-2023-11-11"
+    },
+    {
+      "row": 107,
+      "date": "2023-11-11",
+      "flight": "DAL2711",
+      "origin": "ATL",
+      "destination": "BWI",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL2711-2023-11-11"
+    },
+    {
+      "row": 108,
+      "date": "2023-11-30",
+      "flight": "DAL964",
+      "origin": "IAD",
+      "destination": "ATL",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL964-2023-11-30"
+    },
+    {
+      "row": 109,
+      "date": "2023-11-30",
+      "flight": "DAL894",
+      "origin": "ATL",
+      "destination": "SAN",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL894-2023-11-30"
+    },
+    {
+      "row": 110,
+      "date": "2023-12-03",
+      "flight": "ASQ621",
+      "origin": "CLD",
+      "destination": "LAS",
+      "file": "data/kml/2023-KML.kml",
+      "key": "XE621-2023-12-03"
+    },
+    {
+      "row": 111,
+      "date": "2023-12-04",
+      "flight": "DAL709",
+      "origin": "LAS",
+      "destination": "JFK",
+      "file": "data/kml/2023-KML.kml",
+      "key": "DL709-2023-12-04"
+    },
+    {
+      "row": 114,
+      "date": "2024-01-12",
+      "flight": "AF609",
+      "origin": "SXM",
+      "destination": "PTP",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AF609-2024-01-12"
+    },
+    {
+      "row": 120,
+      "date": "2024-02-24",
+      "flight": "AM352",
+      "origin": "MEX",
+      "destination": "MZT",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AM352-2024-02-25"
+    },
+    {
+      "row": 121,
+      "date": "2024-02-24",
+      "flight": "Y4593",
+      "origin": "MZT",
+      "destination": "TIJ",
+      "file": "data/kml/2024-KML.kml",
+      "key": "Y4593-2024-02-26"
+    },
+    {
+      "row": 126,
+      "date": "2024-04-14",
+      "flight": "HAL51",
+      "origin": "JFK",
+      "destination": "HNL",
+      "file": "data/kml/2024-KML.kml",
+      "key": "HA51-2024-04-14"
+    },
+    {
+      "row": 129,
+      "date": "2024-09-12",
+      "flight": "DAL30",
+      "origin": "ATL",
+      "destination": "LHR",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL30-2024-09-12"
+    },
+    {
+      "row": 133,
+      "date": "2024-09-21",
+      "flight": "KQA112",
+      "origin": "NBO",
+      "destination": "CDG",
+      "file": "data/kml/2024-KML.kml",
+      "key": "KQ112-2024-09-20"
+    },
+    {
+      "row": 134,
+      "date": "2024-09-21",
+      "flight": "AFR32",
+      "origin": "CDG",
+      "destination": "ATL",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AF32-2024-09-21"
+    },
+    {
+      "row": 138,
+      "date": "2024-10-26",
+      "flight": "AAL1698",
+      "origin": "LGA",
+      "destination": "MIA",
+      "file": "data/kml/2024-KML.kml",
+      "key": "AA1698-2024-10-26"
+    },
+    {
+      "row": 140,
+      "date": "2024-11-20",
+      "flight": "DAL947",
+      "origin": "ATL",
+      "destination": "SAN",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL947-2024-11-20"
+    },
+    {
+      "row": 143,
+      "date": "2024-12-04",
+      "flight": "DAL93",
+      "origin": "LAX",
+      "destination": "BNE",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL93-2024-12-05"
+    },
+    {
+      "row": 144,
+      "date": "2024-12-07",
+      "flight": "CAL53",
+      "origin": "BNE",
+      "destination": "AKL",
+      "file": "data/kml/2024-KML.kml",
+      "key": "CI53-2024-12-07"
+    },
+    {
+      "row": 146,
+      "date": "2024-12-08",
+      "flight": "DAL92",
+      "origin": "BNE",
+      "destination": "LAX",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL92-2024-12-07"
+    },
+    {
+      "row": 147,
+      "date": "2024-12-08",
+      "flight": "DAL327",
+      "origin": "LAX",
+      "destination": "ATL",
+      "file": "data/kml/2024-KML.kml",
+      "key": "DL327-2024-12-08"
+    },
+    {
+      "row": 148,
+      "date": "2025-01-17",
+      "flight": "DL1137",
+      "origin": "ATL",
+      "destination": "ALB",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL1137-2025-01-17"
+    },
+    {
+      "row": 151,
+      "date": "2025-02-16",
+      "flight": "AC231",
+      "origin": "YEG",
+      "destination": "YVR",
+      "file": "data/kml/2025-KML.kml",
+      "key": "AC231-2025-02-16"
+    },
+    {
+      "row": 152,
+      "date": "2025-02-16",
+      "flight": "AC104",
+      "origin": "YVR",
+      "destination": "YYZ",
+      "file": "data/kml/2025-KML.kml",
+      "key": "AC104-2025-02-16"
+    },
+    {
+      "row": 167,
+      "date": "2025-05-30",
+      "flight": "DL69",
+      "origin": "SEA",
+      "destination": "TPE",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL69-2025-05-30"
+    },
+    {
+      "row": 177,
+      "date": "2025-09-27",
+      "flight": "NK541",
+      "origin": "ATL",
+      "destination": "EWR",
+      "file": "data/kml/2025-KML.kml",
+      "key": "NK541-2025-09-27"
+    },
+    {
+      "row": 178,
+      "date": "2025-09-27",
+      "flight": "DL2322",
+      "origin": "EWR",
+      "destination": "ATL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL2322-2025-09-27"
+    },
+    {
+      "row": 179,
+      "date": "2025-10-23",
+      "flight": "VS104",
+      "origin": "ATL",
+      "destination": "LHR",
+      "file": "data/kml/2025-KML.kml",
+      "key": "VS104-2025-10-23"
+    },
+    {
+      "row": 180,
+      "date": "2025-10-24",
+      "flight": "SK806",
+      "origin": "LHR",
+      "destination": "OSL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "SK806-2025-10-24"
+    },
+    {
+      "row": 181,
+      "date": "2025-10-26",
+      "flight": "SK803",
+      "origin": "OSL",
+      "destination": "LHR",
+      "file": "data/kml/2025-KML.kml",
+      "key": "SK803-2025-10-26"
+    },
+    {
+      "row": 182,
+      "date": "2025-10-26",
+      "flight": "DL37",
+      "origin": "LHR",
+      "destination": "ATL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL37-2025-10-26"
+    },
+    {
+      "row": 183,
+      "date": "2025-11-07",
+      "flight": "DL941",
+      "origin": "ATL",
+      "destination": "LAS",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL941-2025-11-08"
+    },
+    {
+      "row": 184,
+      "date": "2025-11-10",
+      "flight": "DL952",
+      "origin": "LAS",
+      "destination": "ATL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL952-2025-11-10"
+    },
+    {
+      "row": 185,
+      "date": "2025-12-03",
+      "flight": "DL301",
+      "origin": "ATL",
+      "destination": "LAX",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL301-2025-12-03"
+    },
+    {
+      "row": 186,
+      "date": "2025-12-03",
+      "flight": "DL11",
+      "origin": "LAX",
+      "destination": "MEL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL11-2025-12-04"
+    },
+    {
+      "row": 187,
+      "date": "2025-12-07",
+      "flight": "VA743",
+      "origin": "MEL",
+      "destination": "OOL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "VA743-2025-12-07"
+    },
+    {
+      "row": 188,
+      "date": "2025-12-10",
+      "flight": "QF125",
+      "origin": "BNE",
+      "destination": "AKL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "QF125-2025-12-10"
+    },
+    {
+      "row": 189,
+      "date": "2025-12-12",
+      "flight": "NZ952",
+      "origin": "AKL",
+      "destination": "NAN",
+      "file": "data/kml/2025-KML.kml",
+      "key": "NZ952-2025-12-11"
+    },
+    {
+      "row": 190,
+      "date": "2025-12-14",
+      "flight": "FJ810",
+      "origin": "NAN",
+      "destination": "LAX",
+      "file": "data/kml/2025-KML.kml",
+      "key": "FJ810-2025-12-14"
+    },
+    {
+      "row": 191,
+      "date": "2025-12-14",
+      "flight": "DL715",
+      "origin": "LAX",
+      "destination": "ATL",
+      "file": "data/kml/2025-KML.kml",
+      "key": "DL715-2025-12-14"
+    },
+    {
+      "row": 192,
+      "date": "2026-01-02",
+      "flight": "DL2389",
+      "origin": "ATL",
+      "destination": "ALB",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2389-2026-01-03"
+    },
+    {
+      "row": 193,
+      "date": "2026-01-04",
+      "flight": "DL2389",
+      "origin": "ALB",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2389-2026-01-04"
+    },
+    {
+      "row": 194,
+      "date": "2026-02-14",
+      "flight": "KL624",
+      "origin": "ATL",
+      "destination": "AMS",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KL624-2026-02-14"
+    },
+    {
+      "row": 199,
+      "date": "2026-02-26",
+      "flight": "DL919",
+      "origin": "ATL",
+      "destination": "LAS",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL919-2026-02-26"
+    },
+    {
+      "row": 200,
+      "date": "2026-03-01",
+      "flight": "DL417",
+      "origin": "LAS",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL919-2026-03-01"
+    },
+    {
+      "row": 201,
+      "date": "2026-05-13",
+      "flight": "VS104",
+      "origin": "ATL",
+      "destination": "LHR",
+      "file": "data/kml/2026-KML.kml",
+      "key": "VS104-2026-05-13"
+    },
+    {
+      "row": 202,
+      "date": "2026-05-14",
+      "flight": "VS302",
+      "origin": "LHR",
+      "destination": "DEL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "VS302-2026-05-14"
+    },
+    {
+      "row": 203,
+      "date": "2026-05-16",
+      "flight": "AI2933",
+      "origin": "DEL",
+      "destination": "BOM",
+      "file": "data/kml/2026-KML.kml",
+      "key": "AIC2933-2026-05-15"
+    },
+    {
+      "row": 204,
+      "date": "2026-05-16",
+      "flight": "SQ423",
+      "origin": "BOM",
+      "destination": "SIN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "SQ423-2026-05-16"
+    },
+    {
+      "row": 205,
+      "date": "2026-05-17",
+      "flight": "SQ184",
+      "origin": "SIN",
+      "destination": "SGN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "SQ184-2026-05-17"
+    },
+    {
+      "row": 206,
+      "date": "2026-05-18",
+      "flight": "KE476",
+      "origin": "SGN",
+      "destination": "ICN",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KE476-2025-05-17"
+    },
+    {
+      "row": 207,
+      "date": "2026-05-18",
+      "flight": "KE33",
+      "origin": "ICN",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "KE33-2026-05-17"
+    },
+    {
+      "row": 208,
+      "date": "2026-07-27",
+      "flight": "DL2960",
+      "origin": "ATL",
+      "destination": "MSP",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL2960-2026-07-27"
+    },
+    {
+      "row": 209,
+      "date": "2026-07-30",
+      "flight": "DL1028",
+      "origin": "MSP",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL1028-2026-07-30"
+    },
+    {
+      "row": 212,
+      "date": "2026-09-11",
+      "flight": "DL1930",
+      "origin": "ATL",
+      "destination": "SJU",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL1930-2026-09-11"
+    },
+    {
+      "row": 213,
+      "date": "2026-09-11",
+      "flight": "DL1966",
+      "origin": "SJU",
+      "destination": "JFK",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL1966-2026-09-11"
+    },
+    {
+      "row": 214,
+      "date": "2026-09-11",
+      "flight": "VS10",
+      "origin": "JFK",
+      "destination": "LHR",
+      "file": "data/kml/2026-KML.kml",
+      "key": "VS10-2026-09-11"
+    },
+    {
+      "row": 215,
+      "date": "2026-09-12",
+      "flight": "AY1332",
+      "origin": "LHR",
+      "destination": "HEL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "AY1332-2026-09-12"
+    },
+    {
+      "row": 216,
+      "date": "2026-09-12",
+      "flight": "AY865",
+      "origin": "HEL",
+      "destination": "GOT",
+      "file": "data/kml/2026-KML.kml",
+      "key": "AY865-2026-09-12"
+    },
+    {
+      "row": 217,
+      "date": "2026-09-13",
+      "flight": "LH821",
+      "origin": "GOT",
+      "destination": "FRA",
+      "file": "data/kml/2026-KML.kml",
+      "key": "LH821-2026-09-13"
+    },
+    {
+      "row": 218,
+      "date": "2026-09-13",
+      "flight": "LH444",
+      "origin": "FRA",
+      "destination": "ATL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "LH444-2026-09-13"
+    },
+    {
+      "row": 219,
+      "date": "2026-10-21",
+      "flight": "DL996",
+      "origin": "ATL",
+      "destination": "LAX",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL996-2026-10-21"
+    },
+    {
+      "row": 220,
+      "date": "2026-10-21",
+      "flight": "DL41",
+      "origin": "LAX",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL41-2026-10-21"
+    },
+    {
+      "row": 221,
+      "date": "2026-10-26",
+      "flight": "NZ111",
+      "origin": "WSI",
+      "destination": "AKL",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ111-2026-10-26"
+    },
+    {
+      "row": 222,
+      "date": "2026-10-26",
+      "flight": "NZ166",
+      "origin": "AKL",
+      "destination": "SYD",
+      "file": "data/kml/2026-KML.kml",
+      "key": "NZ166-2026-10-26"
+    },
+    {
+      "row": 223,
+      "date": "2026-10-26",
+      "flight": "VA989",
+      "origin": "SYD",
+      "destination": "BNE",
+      "file": "data/kml/2026-KML.kml",
+      "key": "VA989-2026-10-26"
+    },
+    {
+      "row": 225,
+      "date": "2026-11-01",
+      "flight": "DL64",
+      "origin": "AKL",
+      "destination": "LAX",
+      "file": "data/kml/2026-KML.kml",
+      "key": "DL64-2026-11-01"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131e">
+  <title>Flight data check · Phlying Doctor</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07131e;color:#e2edf4;font-synthesis:none;line-height:1.55}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:32px 24px 64px}a{color:#8ed4ee;text-underline-offset:3px}a:hover{color:#fff}button,select,input{font:inherit}button,select,input{border:1px solid #395062;background:#102432;color:#edf5fb;border-radius:7px;padding:9px 12px}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:hover:not(:disabled){border-color:#e1ba72}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e1ba72;outline-offset:3px}[hidden]{display:none!important}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin:26px 0}.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;color:#e1ba72;margin:0 0 7px}h1{font-size:clamp(1.9rem,5vw,2.75rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.04em}h2{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 12px}p{margin:0 0 14px}.intro{max-width:760px;color:#b2c3d1}.muted{color:#9fb3c3;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button:first-child{border-color:#a58a57;color:#f6d8a5}#status{padding:14px 17px;border:1px solid #294656;background:#0c2130;border-radius:8px;margin:20px 0}#status[data-type="error"]{border-color:#b96a65;color:#ffd8d2}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}.metric{border:1px solid #253c4c;background:#0b1d2b;padding:18px;border-radius:9px}.metric-value{font-size:clamp(1.65rem,4vw,2.2rem);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.04em;display:block;color:#f0d3a1}.metric-label{display:block;font-size:.84rem;color:#afc1ce;margin-top:4px}
+    section{margin:28px 0}.panel{border:1px solid #253c4c;background:#0b1c28;padding:21px;border-radius:9px}.outcomes{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 24px;margin:16px 0 4px}.outcome{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #203847;padding:6px 0}.outcome strong{font-variant-numeric:tabular-nums}.toolbar{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}.field{display:flex;align-items:center;gap:9px}.field:last-child{flex:1}input{width:100%;min-width:190px}.table-wrap{overflow-x:auto;border:1px solid #29404f;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.875rem;text-align:left}th{color:#b6ccd9;background:#102838;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}th,td{padding:12px 14px;border-bottom:1px solid #253a49;vertical-align:top}tr:last-child td{border-bottom:0}td:first-child{width:102px}td:nth-child(2){min-width:200px;max-width:250px}td:last-child{min-width:260px}.flight-label{font-weight:650}.subline{display:block;color:#a5bac9;font-size:.8rem;margin-top:4px}.code{display:block;color:#8eb9cc;font: .73rem ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;margin-top:5px}.badge{display:inline-block;border:1px solid #456174;color:#b4d8ec;padding:2px 7px;border-radius:4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}.badge.warning{color:#f0ce92;border-color:#826b41}.badge.error{color:#ffc1bc;border-color:#a75c55}.notice-count{color:#abc1cf;font-size:.9rem}#empty{border:1px dashed #345064;padding:18px;border-radius:8px;color:#b7d5e5}.notes{font-size:.91rem;color:#b0c4d1}.notes ul{margin:0;padding-left:22px}.notes li{margin:9px 0}code{color:#c3deeb;font-size:.9em;overflow-wrap:anywhere}footer{margin-top:30px;color:#819cac;font-size:.82rem}
+    @media(max-width:720px){main{padding:24px 16px 40px}header{display:block}.actions{margin-top:20px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:14px}.outcomes{grid-template-columns:1fr}.field{width:100%}.field label{min-width:44px}.field select{flex:1}.panel{padding:17px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="./index.html">← Return to the globe</a>
+  <header>
+    <div>
+      <p class="eyebrow">Phlying Doctor · Flight atlas</p>
+      <h1>Check your flight data.</h1>
+      <p class="intro">See which flights use recorded KML tracks, which use great-circle estimates, and which source records need attention. This page uses the same flight and track logic as the globe.</p>
+    </div>
+    <div class="actions">
+      <button id="downloadReport" type="button" disabled>Download report</button>
+      <button id="rerunCheck" type="button" disabled>Run again</button>
+    </div>
+  </header>
+  <div id="status" role="status" aria-live="polite">Reading flight records…</div>
+  <div id="fileWarning" class="panel" hidden>
+    <h2>Open this page through a web server.</h2>
+    <p>Double-clicking an HTML file cannot load the flight data modules. Start the local server described in the README, then open <code>http://localhost:8000/diagnostics.html</code>.</p>
+  </div>
+  <div class="metrics" aria-label="Flight data totals">
+    <div class="metric"><span id="flightMetric" class="metric-value">—</span><span class="metric-label">Flight records</span></div>
+    <div class="metric"><span id="routeMetric" class="metric-value">—</span><span class="metric-label">Directional routes</span></div>
+    <div class="metric"><span id="kmlMetric" class="metric-value">—</span><span class="metric-label">Recorded tracks in use</span></div>
+    <div class="metric"><span id="milesMetric" class="metric-value">—</span><span class="metric-label">Miles counted</span></div>
+  </div>
+  <section class="panel" aria-labelledby="sourceHeading">
+    <h2 id="sourceHeading">Route path sources</h2>
+    <p class="muted">Each flight receives one route path. A missing or unsuitable KML track falls back to a great-circle estimate for that flight.</p>
+    <div id="pathOutcomes" class="outcomes"></div>
+    <p id="geometrySummary" class="muted"></p>
+  </section>
+  <section aria-labelledby="noticesHeading">
+    <h2 id="noticesHeading">Source records to review</h2>
+    <p id="noticeCount" class="notice-count">Checking CSV fields and KML references…</p>
+    <div class="toolbar">
+      <div class="field"><label for="levelFilter">Show</label><select id="levelFilter"><option value="">All notices</option><option value="warning">Warnings</option><option value="error">Errors</option><option value="info">Information</option></select></div>
+      <div class="field"><label for="noticeSearch">Find</label><input id="noticeSearch" type="search" placeholder="Flight number, airport, row, key, or issue"></div>
+    </div>
+    <div id="issuesTable" class="table-wrap" hidden>
+      <table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Flight record</th><th scope="col">Finding</th></tr></thead>
+        <tbody id="issuesBody"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>No notices match these filters.</p>
+  </section>
+  <section class="panel notes" aria-labelledby="interpretHeading">
+    <h2 id="interpretHeading">How to use the results</h2>
+    <ul>
+      <li><strong>Missing file or key:</strong> check <code>kml_file</code> and <code>kml_key</code> in your flight data. File paths and names must match exactly, including letter case on a static host.</li>
+      <li><strong>Track date or airport mismatch:</strong> compare the flight record with the original KML before editing either file. The report does not move a recorded track to a different flight.</li>
+      <li><strong>Repeated flight ID:</strong> every source row is retained. Give each actual flight a unique <code>flight_id</code> so future changes remain easy to trace.</li>
+      <li><strong>Great-circle mileage:</strong> a supplied mileage value takes priority; otherwise the distance between the two airports is calculated. Mileage does not change when the displayed route uses KML.</li>
+    </ul>
+    <p id="settingsNote" class="muted"></p>
+    <p class="muted">Row numbers count data records, starting at 1. In <code>routes_joined.csv</code>, add 1 for the header line. Changes to that CSV must be converted to <code>data/routes.json</code> before the site uses them.</p>
+  </section>
+  <footer>This check runs locally in your browser. It needs the supplied data files but no MapLibre download, map tile service, or graphics support. Serve it through HTTP(S), as with the globe.</footer>
+  <noscript><p role="alert">Enable JavaScript to check the flight records and KML files.</p></noscript>
+</main>
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('fileWarning').hidden = false;
+    document.getElementById('status').textContent = 'A local web server is required to read the flight data.';
+  }
+</script>
+<script type="module" src="./js/diagnostics.js"></script>
+</body>
+</html>
