@@ -67,8 +67,8 @@ h1 { margin: 0; font-size: clamp(1.55rem, 2.5vw, 2.05rem); font-weight: 560; let
 .button-icon { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .filters { display: grid; grid-template-columns: .72fr 1.3fr 1fr 1fr 1fr auto; align-items: end; gap: 13px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: #0e202c; }
 .filter-field { min-width: 0; }
-.filter-field label { display: block; padding-bottom: 7px; color: #b5c5cd; font-size: .65rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
-.filter-field select { width: 100%; height: 39px; padding: 0 31px 0 10px; border: 1px solid #304855; border-radius: 6px; appearance: none; color: var(--text); background-color: #112634; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23a3b6c2' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; font-size: .79rem; text-overflow: ellipsis; cursor: pointer; }
+.filter-field label { display: block; padding-bottom: 7px; color: #313233; font-size: .65rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.filter-field select { width: 100%; height: 39px; padding: 0 31px 0 10px; border: 1px solid #304855; border-radius: 6px; appearance: none; color: var(--text); background-color: #AEB7BD; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23a3b6c2' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; font-size: .79rem; text-overflow: ellipsis; cursor: pointer; }
 .filter-field select:hover { border-color: #668496; }
 .filter-field select.has-filter { border-color: #a68b5b; color: #f4d596; }
 .reset-filters { height: 39px; white-space: nowrap; color: #b6c9d2; background: transparent; }
