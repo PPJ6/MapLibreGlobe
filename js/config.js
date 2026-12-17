@@ -28,7 +28,7 @@ export const CONFIG = {
     // styleUrl: 'https://tiles.openfreemap.org/styles/dark',
     styleUrl: '',
     cooperativeGestures: true,
-    autoRotate: false,
+    autoRotate: true,
     degreesPerSecond: 3,
     ocean: '#0c2334',
     land: '#253d4c',
