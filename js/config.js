@@ -1,5 +1,6 @@
 /** Edit this file to customize the globe. No build step is required. */
 export const CONFIG = {
+  appVersion: '1.2.0',
   dataUrl: './data/routes.json',
   worldUrl: './data/world.json',
 
@@ -25,23 +26,29 @@ export const CONFIG = {
     maxZoom: 8,
     maxFocusZoom: 4.5,
     // Empty uses the bundled country basemap. Optional detailed vector map:
-    // styleUrl: 'https://tiles.openfreemap.org/styles/dark',
+    // styleUrl: 'https://tiles.openfreemap.org/styles/liberty',
     styleUrl: '',
     cooperativeGestures: true,
-    autoRotate: true,
+    autoRotate: false,
     degreesPerSecond: 3,
-    ocean: '#0c2334',
-    land: '#253d4c',
-    borders: '#527083',
-    countryLabels: '#a6bac7',
-    airportLabels: '#edf4f7',
-    selectedColor: '#ffdda0',
-    hoverColor: '#ffffff'
+    // Light globe palette. UI and all button colors live in theme.css.
+    ocean: '#d7ecf6',
+    land: '#f2efe7',
+    borders: '#849ba6',
+    graticule: '#6f8a99',
+    countryLabels: '#526570',
+    airportLabels: '#163749',
+    airportDots: '#234a5e',
+    airportStroke: '#ffffff',
+    airportGlow: '#8ec5df',
+    airportLabelHalo: '#f5fafc',
+    selectedColor: '#9a4d12',
+    hoverColor: '#102c42'
   },
 
   atmosphere: {
-    'sky-color': '#07131e',
-    'horizon-color': '#70b9e8',
+    'sky-color': '#dceef8',
+    'horizon-color': '#92c9e9',
     'sky-horizon-blend': 0.4,
     'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 3, 0.75, 6, 0]
   },
@@ -54,11 +61,11 @@ export const CONFIG = {
   },
 
   allianceColors: {
-    'Star Alliance': '#70d2f0',
-    'SkyTeam': '#98aaff',
-    'oneworld': '#e0a5ec',
-    'Unaffiliated': '#90d3b5',
-    'Multiple alliances': '#d2bb90',
-    'Unknown': '#b9c7cf'
+    'Star Alliance': '#006b89',
+    'SkyTeam': '#3855a6',
+    'oneworld': '#863a9c',
+    'Unaffiliated': '#19785c',
+    'Multiple alliances': '#8b6626',
+    'Unknown': '#5b6d78'
   }
 };

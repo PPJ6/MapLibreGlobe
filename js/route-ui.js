@@ -79,6 +79,20 @@ function externalLinkIcon() {
  */
 export function createUI(callbacks = {}) {
   const get = id => document.getElementById(id);
+  // Validate required markup once, before event listeners or data rendering.
+  // The alliance legend is decorative and intentionally optional.
+  const requiredIds = [
+    ...FILTERS.map(field => field.id),
+    'map', 'mapStage', 'resetFilters', 'emptyResetFilters', 'resetView',
+    'toggleRotation', 'rotationLabel', 'browseRoutes', 'closeDetails',
+    'detailsPanel', 'detailsHeading', 'detailsEyebrow', 'detailsContent',
+    'routeCount', 'flightCount', 'mileageCounter', 'summaryAnnouncement',
+    'emptyState', 'mapStatus', 'loading', 'loadingText', 'error', 'errorMessage'
+  ];
+  const missingIds = requiredIds.filter(id => !get(id));
+  if (missingIds.length) {
+    throw new Error(`The page is missing required elements: ${missingIds.map(id => `#${id}`).join(', ')}. Upload index.html and the complete js folder from the same release, then reload.`);
+  }
   const selects = new Map(FILTERS.map(field => [field.key, get(field.id)]));
   const panel = get('detailsPanel');
   const heading = get('detailsHeading');
@@ -164,11 +178,12 @@ export function createUI(callbacks = {}) {
   /** Alliance entries are {label, color}; every route uses a solid line. */
   function renderLegend({ alliances = [] } = {}) {
     const colors = get('allianceLegend');
+    if (!colors) return;
     colors.replaceChildren();
     for (const entry of alliances) {
       const item = node('span', 'legend-item');
       const swatch = node('span', 'legend-swatch');
-      swatch.style.backgroundColor = entry.color || '#aac4d4';
+      swatch.style.backgroundColor = entry.color || '#5b6d78';
       swatch.setAttribute('aria-hidden', 'true');
       item.append(swatch, document.createTextNode(entry.label || entry.name || 'Unknown'));
       colors.append(item);

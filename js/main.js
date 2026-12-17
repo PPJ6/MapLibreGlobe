@@ -1,11 +1,9 @@
-import { CONFIG } from './config.js';
-import { normalizeFlights, filterFlights, summarizeFlights, buildIndexes } from './route-data.js';
-import { prepareFlightGeometry } from './route-geometry.js';
-import { createUI, createHoverContent } from './route-ui.js';
-import { loadMapLibre } from './engine-loader.js';
-import { createGlobe, buildDisplayFeatures } from './globe-map.js';
-
-window.flightAtlasBootStarted = true;
+import { CONFIG } from './config.js?v=1.2.0';
+import { normalizeFlights, filterFlights, summarizeFlights, buildIndexes } from './route-data.js?v=1.2.0';
+import { prepareFlightGeometry } from './route-geometry.js?v=1.2.0';
+import { createUI, createHoverContent } from './route-ui.js?v=1.2.0';
+import { loadMapLibre } from './engine-loader.js?v=1.2.0';
+import { createGlobe, buildDisplayFeatures } from './globe-map.js?v=1.2.0';
 
 // Filter state never depends on the camera or queryRenderedFeatures results.
 const state = {
@@ -19,16 +17,25 @@ let animationFrame = null;
 let previousFrame = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const ui = createUI({
-  onFilter() { stopRotation(); applyFilters(); },
-  onResetFilters() { stopRotation(); clearSelection(); ui.resetFilters(); applyFilters(); },
-  onResetView() { stopRotation(); globe?.resetView(reducedMotion.matches); },
-  onToggleRotation(enabled) { setRotation(enabled); },
-  onCloseSelection() { clearSelection(true); },
-  onBrowseRoutes() { openChooser(null); },
-  onChoosePair(pairKey) { selectPair(pairKey, true); },
-  onChooseFlight(flightId) { selectFlight(flightId); }
-});
+let ui;
+try {
+  ui = createUI({
+    onFilter() { stopRotation(); applyFilters(); },
+    onResetFilters() { stopRotation(); clearSelection(); ui.resetFilters(); applyFilters(); },
+    onResetView() { stopRotation(); globe?.resetView(reducedMotion.matches); },
+    onToggleRotation(enabled) { setRotation(enabled); },
+    onCloseSelection() { clearSelection(true); },
+    onBrowseRoutes() { openChooser(null); },
+    onChoosePair(pairKey) { selectPair(pairKey, true); },
+    onChooseFlight(flightId) { selectFlight(flightId); }
+  });
+  window.flightAtlasBootStarted = true;
+} catch (error) {
+  // Keep the useful missing-element message instead of a generic module error.
+  window.flightAtlasBootStarted = true;
+  window.showAtlasStartupError?.(error.message);
+  throw error;
+}
 
 function visibleFeatures() {
   const ids = new Set(state.filtered.map(flight => flight.id));
@@ -260,6 +267,7 @@ if (new URLSearchParams(location.search).has('debug')) {
     get map() { return globe?.map || null; },
     getSnapshot() {
       return structuredClone({
+        version: CONFIG.appVersion,
         ready: state.ready,
         filters: ui.getFilters(),
         totals: state.total,

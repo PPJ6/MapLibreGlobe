@@ -112,7 +112,7 @@ function localStyle(world, config) {
     layers: [
       { id: 'ocean', type: 'background', paint: { 'background-color': config.map.ocean } },
       { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': config.map.land, 'fill-opacity': 1 } },
-      { id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': '#7195aa', 'line-width': 0.5, 'line-opacity': 0.12 } },
+      { id: 'graticule', type: 'line', source: 'graticule', paint: { 'line-color': config.map.graticule, 'line-width': 0.5, 'line-opacity': 0.12 } },
       { id: 'country-borders', type: 'line', source: 'countries', paint: { 'line-color': config.map.borders, 'line-width': 0.65, 'line-opacity': 0.55 } },
       {
         id: 'country-labels', type: 'symbol', source: 'country-labels', minzoom: 1.5,
@@ -264,12 +264,12 @@ export async function createGlobe({ maplibre, config, world, onPick, onHover, on
   map.addLayer({ id: 'route-hover', type: 'line', source: 'flight-routes', filter: noSelection, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': config.map.hoverColor, 'line-width': 3, 'line-opacity': 0.85 } });
   map.addLayer({ id: 'route-selected-glow', type: 'line', source: 'selected-flight', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': config.map.selectedColor, 'line-width': 9, 'line-blur': 5, 'line-opacity': 0.5 } });
   map.addLayer({ id: 'route-selected', type: 'line', source: 'selected-flight', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': config.map.selectedColor, 'line-width': 3.2, 'line-opacity': 1 } });
-  map.addLayer({ id: 'airport-glow', type: 'circle', source: 'airports', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 4.3, 5, 8], 'circle-color': '#b8e5fa', 'circle-opacity': 0.22, 'circle-blur': 0.75 } });
-  map.addLayer({ id: 'airport-dots', type: 'circle', source: 'airports', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2.1, 5, 4], 'circle-color': '#ecf5fa', 'circle-stroke-color': '#0d2638', 'circle-stroke-width': 1, 'circle-opacity': 0.95 } });
+  map.addLayer({ id: 'airport-glow', type: 'circle', source: 'airports', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 4.3, 5, 8], 'circle-color': config.map.airportGlow, 'circle-opacity': 0.22, 'circle-blur': 0.75 } });
+  map.addLayer({ id: 'airport-dots', type: 'circle', source: 'airports', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2.1, 5, 4], 'circle-color': config.map.airportDots, 'circle-stroke-color': config.map.airportStroke, 'circle-stroke-width': 1, 'circle-opacity': 0.95 } });
   map.addLayer({
     id: 'airport-labels', type: 'symbol', source: 'airports', minzoom: 2.2,
     layout: { 'text-field': ['get', 'code'], 'text-font': airportFonts, 'text-size': 12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true },
-    paint: { 'text-color': config.map.airportLabels, 'text-halo-color': '#0d2638', 'text-halo-width': 1.7 }
+    paint: { 'text-color': config.map.airportLabels, 'text-halo-color': config.map.airportLabelHalo, 'text-halo-width': 1.7 }
   });
 
   let data = [];

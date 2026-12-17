@@ -1,6 +1,6 @@
-import { CONFIG } from './config.js';
-import { normalizeFlights, summarizeFlights, buildIndexes } from './route-data.js';
-import { prepareFlightGeometry } from './route-geometry.js';
+import { CONFIG } from './config.js?v=1.2.0';
+import { normalizeFlights, summarizeFlights, buildIndexes } from './route-data.js?v=1.2.0';
+import { prepareFlightGeometry } from './route-geometry.js?v=1.2.0';
 
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const get = id => document.getElementById(id);

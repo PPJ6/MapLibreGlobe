@@ -1,4 +1,4 @@
-import { cleanText, greatCircleMiles, normalizeDate, stableHash, validCoordinate } from './route-data.js';
+import { cleanText, greatCircleMiles, normalizeDate, stableHash, validCoordinate } from './route-data.js?v=1.2.0';
 
 const RAD = Math.PI / 180;
 const DAY_MS = 86400000;
