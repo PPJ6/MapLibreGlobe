@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f4f7f8" />
+    <meta name="flight-atlas-version" content="1.2.0" />
     <meta name="description" content="Explore the Phlying Doctor flight log on an interactive globe. Filter flights, follow recorded routes, and watch flight reviews." />
     <title>Flight Atlas · Phlying Doctor</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./theme.css?v=1.2.0" />
+    <link rel="stylesheet" href="./styles.css?v=1.2.0" />
   </head>
-  <body>
+  <body id="buttonTheme">
     <a class="skip-link" href="#filters">Skip to flight filters</a>
     <main class="atlas">
       <header class="masthead">
@@ -117,6 +119,8 @@
 
       <section class="legend" aria-label="Airline alliance color legend">
         <div class="legend-group"><span class="legend-title">Alliance</span><div id="allianceLegend" class="legend-items"></div></div>
+        <!-- Compatibility for older cached UI modules; aircraft-make line styles remain removed. -->
+        <div id="makeLegend" hidden aria-hidden="true"></div>
       </section>
       <footer class="atlas-footer">
         <p id="mapStatus" role="status" aria-live="polite">Loading flight records and routes.</p>
@@ -128,21 +132,35 @@
       // A classic script still runs on file://, where module imports cannot.
       window.flightAtlasBootStarted = false;
       window.showAtlasStartupError = function (message) {
-        document.getElementById('loading').hidden = true;
-        document.getElementById('mapStage').setAttribute('aria-busy', 'false');
-        document.getElementById('error').hidden = false;
-        document.getElementById('errorMessage').textContent = message;
-        document.getElementById('mapStatus').textContent = 'The globe could not start. See the message above.';
+        const loading = document.getElementById('loading');
+        const stage = document.getElementById('mapStage');
+        const errorPanel = document.getElementById('error');
+        const errorMessage = document.getElementById('errorMessage');
+        const status = document.getElementById('mapStatus');
+        if (loading) loading.hidden = true;
+        if (stage) stage.setAttribute('aria-busy', 'false');
+        if (errorPanel && errorMessage) {
+          errorPanel.hidden = false;
+          errorMessage.textContent = String(message);
+        } else {
+          const fallback = document.getElementById('startupError') || document.createElement('p');
+          fallback.id = 'startupError';
+          fallback.className = 'noscript-note';
+          fallback.setAttribute('role', 'alert');
+          fallback.textContent = String(message);
+          if (!fallback.isConnected) document.body.append(fallback);
+        }
+        if (status) status.textContent = 'The globe could not start. See the message above.';
       };
       if (location.protocol === 'file:') {
         window.showAtlasStartupError('Open this folder through a local web server. On your Mac, run python3 -m http.server 8000 in this folder, then open http://localhost:8000/ in your browser.');
       }
       window.addEventListener('error', function (event) {
-        if (!window.flightAtlasBootStarted && /main\.js|route-data\.js|route-ui\.js|globe-map\.js|config\.js/.test(event.filename || event.target?.src || '')) {
+        if (!window.flightAtlasBootStarted && /main\.js|route-data\.js|route-geometry\.js|route-ui\.js|globe-map\.js|engine-loader\.js|config\.js/.test(event.filename || event.target?.src || '')) {
           window.showAtlasStartupError('An application script could not start. Upload the complete js folder, use a local web server, and check the browser console for details.');
         }
       }, true);
     </script>
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/main.js?v=1.2.0"></script>
   </body>
 </html>
